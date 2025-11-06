@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Bookstore</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 32px 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    #container {
+      background: #fff;
+      max-width: 650px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgb(0 0 0 / 0.07);
+      padding: 30px 28px 36px 28px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 36px;
+      font-size: 2.1em;
+      letter-spacing: 1px;
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    section {
+      margin-bottom: 36px;
+    }
+    h2 {
+      margin-bottom: 18px;
+      font-weight: normal;
+      color: #2453a7;
+      border-bottom: 1px solid #e9e9e9;
+      padding-bottom: 6px;
+      font-size: 1.25em;
+      letter-spacing: 0.5px;
+    }
+    #bookList {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .book {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border: 1.5px solid #e6e6e6;
+      border-radius: 7px;
+      background: #fafbff;
+      padding: 16px 18px 14px 18px;
+      transition: box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgb(36 83 167 / 0.03);
+      position: relative;
+    }
+    .book h3 {
+      margin: 0 0 4px 0;
+      font-size: 1.13em;
+      font-weight: 700;
+      color: #19539b;
+    }
+    .book p {
+      margin: 0;
+      font-size: 1em;
+      color: #222;
+    }
+    .book .price {
+      margin-top: 2px;
+      color: #12a45d;
+      font-weight: 600;
+      font-size: 1.03em;
+    }
+    .book .stock {
+      margin-top: 2px;
+      color: #d40025;
+      font-size: 0.98em;
+      font-weight: 500;
+    }
+    #bookList button {
+      width: max-content;
+      margin-top: 8px;
+      padding: 7px 18px;
+      background: linear-gradient(90deg, #2453a7, #3775f2);
+      border: none;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      box-shadow: 0 2px 7px rgb(55 117 242 / 0.07);
+      transition: background 0.18s;
+    }
+    #bookList button:disabled {
+      opacity: 0.55;
+      cursor: default;
+      background: #bbb;
+    }
+    #bookList button:hover:not(:disabled) {
+      background: linear-gradient(90deg, #19539b, #2453a7);
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f7fafe;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      padding: 7px 10px 7px 14px;
+      font-size: 1em;
+      border: 1px solid #e3e8ee;
+    }
+    .cart-item button {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-size: 0.97em;
+      padding: 4px 11px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 7px;
+      transition: background 0.15s;
+    }
+    .cart-item button:hover {
+      background: #b82233;
+    }
+    #cartTotal {
+      font-weight: bold;
+      font-size: 1.15em;
+      text-align: right;
+      margin-top: 18px;
+      color: #2453a7;
+      letter-spacing: 0.5px;
+    }
+    @media (max-width: 700px) {
+      #container {
+        padding: 17px 4vw;
+      }
+      h1 {
+        font-size: 1.18em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1> <img src="https://img.icons8.com/fluency/48/000000/book-shelf.png" width="34" height="34" style="vertical-align:middle;margin-bottom:6px;"> Online Bookstore </h1>
+    <section>
+      <h2>Books</h2>
+      <div id="bookList"></div>
+    </section>
+    <section>
+      <h2>🛒 Shopping Cart</h2>
+      <div id="cartItems"></div>
+      <p id="cartTotal">Total: ₹0</p>
+    </section>
+  </div>
+  <script type="module">
+    import { displayBooks } from './books.js';
+    import { updateCartUI } from './ui.js';
+
+    displayBooks();
+    updateCartUI();
+  </script>
+</body>
+</html>
